@@ -14,7 +14,8 @@ export const BRANDING_CACHE_TAG = "public-branding";
  * @throws {Error} When cache revalidation fails unexpectedly.
  */
 export function revalidateBrandingPages(): void {
-  revalidateTag(BRANDING_CACHE_TAG, "max");
+  // Expire immediately for both Settings actions and MCP route handlers.
+  revalidateTag(BRANDING_CACHE_TAG, { expire: 0 });
   revalidatePath(ROUTES.ADMIN.ADMIN_SETTINGS);
   revalidatePath(ROUTES.HOME.HOME);
   revalidatePath(ROUTES.HOME.CARS);
