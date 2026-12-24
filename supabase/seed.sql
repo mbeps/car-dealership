@@ -35,39 +35,7 @@ VALUES
 ON CONFLICT ("dealershipId", "dayOfWeek") DO NOTHING;
 
 -- =============================================================================
--- 2. Home Page Content (Singleton Configuration)
--- =============================================================================
-
-INSERT INTO public."HomePageContent" (
-  "id",
-  "heroTitle",
-  "heroSubtitle",
-  "feature1Title",
-  "feature1Description",
-  "feature2Title",
-  "feature2Description",
-  "feature3Title",
-  "feature3Description",
-  "ctaTitle",
-  "ctaSubtitle"
-)
-VALUES (
-  'home-content-default',
-  'Find your ideal car today.',
-  'Advanced Car Search and test drive from thousands of vehicles.',
-  'Wide Selection',
-  'Thousands of verified vehicles from trusted dealerships and private sellers.',
-  'Easy Test Drive',
-  'Book a test drive online in minutes, with flexible scheduling options.',
-  'Secure Process',
-  'Verified listings and secure booking process for peace of mind.',
-  'Ready to Find Your Dream Car?',
-  'Join thousands of satisfied customers who found their perfect vehicle through our platform.'
-)
-ON CONFLICT ("id") DO NOTHING;
-
--- =============================================================================
--- 3. Frequently Asked Questions (FAQ)
+-- 2. Frequently Asked Questions (FAQ)
 -- =============================================================================
 
 INSERT INTO public."FAQ" ("id", "question", "answer", "order")
@@ -99,7 +67,7 @@ VALUES
 ON CONFLICT ("id") DO NOTHING;
 
 -- =============================================================================
--- 4. Sample Inventory Cars (Featured & Available)
+-- 3. Sample Inventory Cars (Featured & Available)
 -- =============================================================================
 
 DO $$
