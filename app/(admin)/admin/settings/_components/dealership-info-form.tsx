@@ -227,6 +227,8 @@ export const DealershipInfoForm = () => {
         toast.success("Logo updated successfully");
         setSelectedLogoFile(null);
         await fetchDealershipInfo();
+      } else if (result) {
+        toast.error(result.error);
       }
     } catch (error) {
       const errorMessage =
@@ -295,15 +297,19 @@ export const DealershipInfoForm = () => {
               <div className="flex items-center gap-4 rounded-md border bg-muted/30 p-3">
                 <Image
                   src={currentLogoSrc}
-                  alt="Current dealership logo"
+                  alt="Dealership logo"
                   width={220}
                   height={56}
                   className="h-14 w-auto max-w-55 object-contain"
                   unoptimized={/\.svg($|\?)/i.test(currentLogoSrc)}
                 />
                 <div className="text-muted-foreground text-xs">
-                  <div>Current logo preview</div>
-                  <div>Static fallback is always kept as a backup.</div>
+                  <div>
+                    {selectedLogoFile ? "Unsaved logo preview" : "Current logo"}
+                  </div>
+                  {selectedLogoFile && (
+                    <div>Click Upload Logo to apply it to the site.</div>
+                  )}
                 </div>
               </div>
 

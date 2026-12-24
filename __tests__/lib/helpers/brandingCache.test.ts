@@ -24,10 +24,12 @@ describe("revalidateBrandingPages", () => {
     expect(BRANDING_CACHE_TAG).toBe("public-branding");
   });
 
-  it("revalidates the branding cache tag via the fetch cache profile", () => {
+  it("expires the branding cache so the next render sees saved settings", () => {
     revalidateBrandingPages();
 
-    expect(revalidateTagMock).toHaveBeenCalledWith("public-branding", "max");
+    expect(revalidateTagMock).toHaveBeenCalledWith("public-branding", {
+      expire: 0,
+    });
   });
 
   it("revalidates admin settings, home and cars paths", () => {
